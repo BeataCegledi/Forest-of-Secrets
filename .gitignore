@@ -1,0 +1,11 @@
+# Kompilierte Klassen
+bin/
+*.class
+
+# Editor- und Systemdateien
+.vscode/
+.metadata/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
