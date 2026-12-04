@@ -26,17 +26,32 @@ import fos.model.Spieler;
 /** Das Spielfeld: Infozeilen, Board und Steuerung. Die Spiellogik liegt allein in {@link Game}. */
 public final class GamePanel extends JPanel {
 
+	/** Versionskennung für die Serialisierung. */
 	private static final long serialVersionUID = 1L;
 
+	/** Die Spielfigur. */
 	private final transient Spieler spieler;
+	/** Der Spielmodus. */
 	private final GameMode mode;
+	/** Die Spiellogik. */
 	private final transient Game game;
+	/** Die Zeichenfläche. */
 	private final Board board = new Board();
+	/** Zeigt die Energie an. */
 	private final JLabel infoLabel = new JLabel();
+	/** Zeigt die gesuchten Schätze an (PRO-Modus). */
 	private final JLabel gesuchtLabel = new JLabel();
+	/** Zeigt die Meldung zum letzten Zug an. */
 	private final JLabel messageLabel = new JLabel(" ");
+	/** Die Pfeil-Buttons zur Steuerung. */
 	private final transient List<JButton> pfeilButtons = new ArrayList<>();
 
+	/**
+	 * Baut das Spielfeld auf und startet ein neues Spiel.
+	 *
+	 * @param spieler die Spielfigur
+	 * @param mode der Spielmodus
+	 */
 	public GamePanel(Spieler spieler, GameMode mode) {
 		super(new BorderLayout());
 		this.spieler = spieler;
@@ -67,12 +82,22 @@ public final class GamePanel extends JPanel {
 		refresh();
 	}
 
+	/**
+	 * Zieht nur, solange das Spiel läuft.
+	 *
+	 * @param dir Richtung des Zugs
+	 */
 	private void moveIfRunning(Direction dir) {
 		if (!game.isGameOver()) {
 			onMove(dir);
 		}
 	}
 
+	/**
+	 * Baut die Pfeil-Buttons in Kreuzform.
+	 *
+	 * @return das Panel mit den Buttons
+	 */
 	private JPanel createPfeile() {
 		Direction[][] kreuz = {
 				{ null, Direction.UP, null },
@@ -94,6 +119,11 @@ public final class GamePanel extends JPanel {
 		return pfeile;
 	}
 
+	/**
+	 * Führt einen Zug aus und aktualisiert die Anzeige.
+	 *
+	 * @param dir Richtung des Zugs
+	 */
 	private void onMove(Direction dir) {
 		MoveResult result = game.move(dir);
 		String meldung = result == MoveResult.WRONG_ORDER
@@ -106,6 +136,7 @@ public final class GamePanel extends JPanel {
 		}
 	}
 
+	/** Fragt nach dem Spielende, ob noch einmal gespielt werden soll. */
 	private void fragNeuesSpiel() {
 		String text = game.isCastleFound()
 				? "Herzlichen Glückwunsch! Du hast das Schloss gefunden."
@@ -119,6 +150,7 @@ public final class GamePanel extends JPanel {
 		}
 	}
 
+	/** Zeichnet Brett, Schatzleiste und Infozeilen neu. */
 	private void refresh() {
 		board.wipe();
 		Schatz falsch = game.getFalscherSchatz();
@@ -149,6 +181,12 @@ public final class GamePanel extends JPanel {
 		}
 	}
 
+	/**
+	 * Platziert ein Symbol in der Zelle einer Position.
+	 *
+	 * @param symbol das Symbol
+	 * @param pos die Zelle
+	 */
 	private void place(Symbol symbol, Position pos) {
 		board.place(symbol, pos.toPixelX(), pos.toPixelY());
 	}

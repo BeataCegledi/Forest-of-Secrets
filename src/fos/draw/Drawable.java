@@ -7,6 +7,11 @@ import java.awt.Point;
 @FunctionalInterface
 public interface Drawable {
 
-	/** Zeichnet in die 30x30-Zelle, deren linke obere Ecke {@code position} ist. */
+	/**
+	 * Zeichnet in die 30x30-Zelle, deren linke obere Ecke {@code position} ist.
+	 *
+	 * @param g Grafikkontext
+	 * @param position linke obere Ecke der Zelle
+	 */
 	void draw(Graphics g, Point position);
 }

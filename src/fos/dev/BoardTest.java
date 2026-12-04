@@ -10,6 +10,15 @@ import fos.model.Position;
 /** Sichtprüfung des Boards: zeigt alle Figuren an festen Positionen, ohne Spiellogik. */
 public class BoardTest {
 
+	/** Nicht instanziierbar. */
+	private BoardTest() {
+	}
+
+	/**
+	 * Zeigt das Testfenster.
+	 *
+	 * @param args Kommandozeilenargumente (unbenutzt)
+	 */
 	public static void main(String[] args) {
 		SwingUtilities.invokeLater(() -> {
 			Board board = new Board();

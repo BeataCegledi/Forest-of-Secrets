@@ -17,23 +17,39 @@ import fos.model.Spieler;
 /** Die Spiellogik: verteilt die Elemente zufällig und wertet jeden Zug aus. */
 public class Game {
 
+	/** Anzahl der im PRO-Modus gesuchten Schätze. */
 	private static final int ANZAHL_GESUCHT = 5;
+	/** Anzahl der Energiequellen. */
 	private static final int ANZAHL_POWER = 3;
 
+	/** Die Spielfigur. */
 	private final Spieler spieler;
+	/** Der Spielmodus. */
 	private final GameMode mode;
+	/** Alle Elemente auf dem Brett. */
 	private final List<Element> elements = new ArrayList<>();
+	/** Die bereits gefundenen Schätze. */
 	private final List<Schatz> gefunden = new ArrayList<>();
+	/** Die noch gesuchten Schätze (nur PRO-Modus). */
 	private final Deque<Schatz> gesucht = new ArrayDeque<>();
+	/** Das Schloss. */
 	private Schloss schloss;
+	/** Der Schatz des letzten Zugs in falscher Reihenfolge, sonst {@code null}. */
 	private Schatz falscherSchatz;
 
+	/**
+	 * Startet ein neues Spiel und verteilt die Elemente.
+	 *
+	 * @param spieler die Spielfigur
+	 * @param mode der Spielmodus
+	 */
 	public Game(Spieler spieler, GameMode mode) {
 		this.spieler = spieler;
 		this.mode = mode;
 		placeElements();
 	}
 
+	/** Verteilt Schloss, Schätze und Energiequellen zufällig auf freie Zellen. */
 	private void placeElements() {
 		List<Position> freeCells = new ArrayList<>();
 		for (int col = 0; col < Position.SIZE; col++) {
@@ -64,32 +80,66 @@ public class Game {
 		}
 	}
 
+	/**
+	 * Alle Elemente auf dem Brett.
+	 *
+	 * @return unveränderliche Kopie der Elemente
+	 */
 	public List<Element> getElements() {
 		return List.copyOf(elements);
 	}
 
+	/**
+	 * Die bereits gefundenen Schätze.
+	 *
+	 * @return unveränderliche Kopie in Fundreihenfolge
+	 */
 	public List<Schatz> getGefunden() {
 		return List.copyOf(gefunden);
 	}
 
-	/** Die im PRO-Modus noch gesuchten Schätze in der vorgegebenen Reihenfolge. */
+	/**
+	 * Die im PRO-Modus noch gesuchten Schätze in der vorgegebenen Reihenfolge.
+	 *
+	 * @return unveränderliche Kopie der gesuchten Schätze
+	 */
 	public List<Schatz> getGesucht() {
 		return List.copyOf(gesucht);
 	}
 
-	/** Der Schatz, auf dem der letzte Zug in falscher Reihenfolge endete, sonst {@code null}. */
+	/**
+	 * Der Schatz, auf dem der letzte Zug in falscher Reihenfolge endete.
+	 *
+	 * @return der Schatz oder {@code null}
+	 */
 	public Schatz getFalscherSchatz() {
 		return falscherSchatz;
 	}
 
+	/**
+	 * Ob das Schloss gefunden wurde.
+	 *
+	 * @return {@code true}, wenn gefunden
+	 */
 	public boolean isCastleFound() {
 		return schloss.isFound();
 	}
 
+	/**
+	 * Ob das Spiel zu Ende ist (Schloss gefunden oder Energie leer).
+	 *
+	 * @return {@code true}, wenn das Spiel vorbei ist
+	 */
 	public boolean isGameOver() {
 		return isCastleFound() || !spieler.hasEnergy();
 	}
 
+	/**
+	 * Führt einen Zug aus und wertet ihn aus.
+	 *
+	 * @param dir Richtung des Zugs
+	 * @return das Ergebnis des Zugs
+	 */
 	public MoveResult move(Direction dir) {
 		falscherSchatz = null;
 		if (isCastleFound()) {
@@ -107,10 +157,21 @@ public class Game {
 		return ohneFound();
 	}
 
+	/**
+	 * Ergebnis eines Zugs ohne Fund.
+	 *
+	 * @return {@code MOVED} oder {@code OUT_OF_ENERGY}
+	 */
 	private MoveResult ohneFound() {
 		return spieler.hasEnergy() ? MoveResult.MOVED : MoveResult.OUT_OF_ENERGY;
 	}
 
+	/**
+	 * Wertet aus, was passiert, wenn der Spieler auf ein Element tritt.
+	 *
+	 * @param element das betretene Element
+	 * @return das Ergebnis des Zugs
+	 */
 	private MoveResult betrete(Element element) {
 		return switch (element) {
 		case Schloss s -> {

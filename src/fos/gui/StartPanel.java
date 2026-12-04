@@ -21,8 +21,10 @@ import fos.model.Spieler;
 /** Die Startseite: Spielbeschreibung und Auswahl von Spielmodus und Spielfigur. */
 public final class StartPanel extends JPanel {
 
+	/** Versionskennung für die Serialisierung. */
 	private static final long serialVersionUID = 1L;
 
+	/** Spielbeschreibung auf der Startseite. */
 	private static final String BESCHREIBUNG = """
 			Du fährst als Auto (oder läufst als Hund) durch den Wald. \
 			Hinter den Bäumen verstecken sich Schätze und das Schloss. \
@@ -36,9 +38,12 @@ public final class StartPanel extends JPanel {
 
 			Steuerung: Pfeiltasten oder die Buttons im Spiel.""";
 
+	/** Auswahl des Spielmodus. */
 	private final JComboBox<GameMode> modusAuswahl = new JComboBox<>(GameMode.values());
+	/** Auswahl der Spielfigur. */
 	private final JComboBox<Spieler.Art> figurAuswahl = new JComboBox<>(Spieler.Art.values());
 
+	/** Baut die Startseite auf. */
 	public StartPanel() {
 		super(new BorderLayout(0, 15));
 		setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
@@ -77,6 +82,7 @@ public final class StartPanel extends JPanel {
 		add(unten, BorderLayout.SOUTH);
 	}
 
+	/** Startet das Spiel mit der gewählten Figur und dem gewählten Modus. */
 	private void starten() {
 		GameMode modus = (GameMode) modusAuswahl.getSelectedItem();
 		Spieler.Art figur = (Spieler.Art) figurAuswahl.getSelectedItem();

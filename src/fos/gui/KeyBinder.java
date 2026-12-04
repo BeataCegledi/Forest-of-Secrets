@@ -9,11 +9,16 @@ import javax.swing.KeyStroke;
 /** Verbindet Tasten mit Aktionen; sie wirken, solange das Fenster den Fokus hat. */
 final class KeyBinder {
 
+	/** Nicht instanziierbar. */
 	private KeyBinder() {
 	}
 
 	/**
+	 * Verbindet eine Taste mit einer Aktion.
+	 *
+	 * @param component Komponente, an der die Taste hängt
 	 * @param key Tastenname wie in {@link KeyStroke#getKeyStroke(String)}, z. B. "UP"
+	 * @param action die auszuführende Aktion
 	 * @throws IllegalArgumentException bei unbekanntem Tastennamen
 	 */
 	static void bind(JComponent component, String key, Runnable action) {

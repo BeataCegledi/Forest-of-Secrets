@@ -5,5 +5,8 @@ package fos.logic;
  * PRO: Die gesuchten Schätze müssen der Reihe nach gefunden werden, erst danach zählt das Schloss.
  */
 public enum GameMode {
-	NORMAL, PRO
+	/** Schätze in beliebiger Reihenfolge. */
+	NORMAL,
+	/** Schätze in vorgegebener Reihenfolge, erst danach das Schloss. */
+	PRO
 }
